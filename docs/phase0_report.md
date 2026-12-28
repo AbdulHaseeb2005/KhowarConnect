@@ -71,6 +71,7 @@ Phase 0. Status: `documentation_only`.
 |---|---|
 | Intended size | 50 sentences |
 | English source sentences prepared | 50/50 (`data/pilot/pilot_dataset.csv`) |
+| Urdu drafts prepared (unverified, documentation only) | 50/50 (`urdu_verified=pending`) |
 | Collected / verified | **Unavailable** — Khowar translations not yet supplied |
 | Khowar native-script verification | Pending (per-sentence independent verification required) |
 | Roman Khowar verification | Pending (per-sentence independent verification required) |
@@ -99,6 +100,9 @@ Known risks to document once data is collected:
   is only partially documented.
 - **Script/transliteration risk**: automatically converting between native and Roman
   scripts would hide errors; only independently verified references may be used.
+- **ASR smoke-test access**: Common Voice 28 Khowar is gated behind MDC authentication
+  (HTTP 401); only a non-Common-Voice technical smoke test was possible so far
+  (`docs/phase0_smoke_test.md`).
 - **Model suitability**: `qorica` documents read-speech-only training and a 20 s clip
   limit; `Aizazayyubi` output script is undocumented.
 

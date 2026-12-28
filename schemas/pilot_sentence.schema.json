@@ -21,7 +21,11 @@
     "audio_path",
     "english_verified",
     "english_verifier_id",
-    "english_verified_at"
+    "english_verified_at",
+    "urdu_reference",
+    "urdu_verified",
+    "urdu_verifier_id",
+    "urdu_verified_at"
   ],
   "properties": {
     "sentence_id": { "type": "string", "pattern": "^S[0-9]{3}$" },
@@ -80,7 +84,20 @@
       "type": "string",
       "pattern": "^(VER-[0-9]{3})?$"
     },
-    "english_verified_at": { "type": "string" }
+    "english_verified_at": { "type": "string" },
+    "urdu_reference": {
+      "type": "string",
+      "description": "Draft Urdu version for documentation/resource preparation only; not a Phase 0 experiment"
+    },
+    "urdu_verified": {
+      "type": "string",
+      "enum": ["pending", "verified", "rejected"]
+    },
+    "urdu_verifier_id": {
+      "type": "string",
+      "pattern": "^(VER-[0-9]{3})?$"
+    },
+    "urdu_verified_at": { "type": "string" }
   },
   "additionalProperties": false
 }

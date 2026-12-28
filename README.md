@@ -38,13 +38,20 @@ conflicting instructions from the original Phase 0 brief.
 | `docs/model_inventory.md` | Verified Hugging Face metadata for both ASR models (retrieved 2026-12-28) |
 | `docs/phase0_report.md` | Current report — explicitly marked preliminary, with what is still unavailable |
 | `docs/phase0_2_dataset_preparation_report.md` | Phase 0.2 pilot dataset preparation report |
+| `docs/phase0_3_report.md` | Phase 0.3 report: commit, smoke test, investigations, scoring, Urdu drafts |
+| `docs/phase0_resource_investigation.md` | Consolidated TTS/parallel/Urdu/lexical resource investigation with access/licence checks |
+| `docs/phase0_asr_smoke_test.md` | Detailed ASR smoke-test record: revisions, audio links, settings, outputs, runtimes |
+| `docs/phase0_smoke_test.md` | Earlier non-Common-Voice smoke-test summary (see detailed doc above) |
+| `docs/tts_investigation.md` | Khowar TTS resource investigation (links, licences, access) |
+| `docs/parallel_dataset_investigation.md` | English–Khowar parallel dataset investigation |
+| `docs/urdu_resource_investigation.md` | Urdu resource investigation (documentation only) |
 | `docs/reporting_template.md` | Required report structure for final results |
 | `docs/audio_recording_requirements.md` | Recording conditions, consent and privacy rules |
 | `docs/audio_preprocessing.md` | Separate preprocessing specification (original audio retained) |
 | `configs/phase0_experiments.json` | Experiment matrix, model declarations, run statuses |
 | `schemas/pilot_sentence.schema.json` | Pilot sentence record with separate verification status per script |
 | `data/pilot/README.md` | Dataset rules and private/audio separation |
-| `data/pilot/pilot_dataset.csv` | 50 English source sentences; Khowar fields pending |
+| `data/pilot/pilot_dataset.csv` | 50 English source sentences + unverified Urdu drafts; Khowar fields pending |
 | `data/pilot/audio_manifest.csv` | 50-row non-identifying recording manifest (no recordings yet) |
 | `data/pilot/pilot_dataset.template.csv` | Header-only template |
 | `scripts/validate_pilot.py` | Dataset + manifest validation (preparation and strict ready stages) |

@@ -4,7 +4,8 @@ The Phase 0 pilot targets **50 sentences** for **preliminary feasibility testing
 
 ## Files
 
-- `pilot_dataset.csv` — 50 English source sentences with pending Khowar fields.
+- `pilot_dataset.csv` — 50 English source sentences with Urdu draft versions (unverified)
+  and pending Khowar fields.
 - `pilot_dataset.template.csv` — header-only template.
 - `audio_manifest.csv` — 50-row non-identifying recording manifest (no recordings yet).
 - `../../schemas/pilot_sentence.schema.json` — field schema.
@@ -15,9 +16,13 @@ The Phase 0 pilot targets **50 sentences** for **preliminary feasibility testing
 khowar_native_script,khowar_native_verified,khowar_native_verifier_id,
 khowar_native_verified_at,khowar_roman,khowar_roman_verified,
 khowar_roman_verifier_id,khowar_roman_verified_at,english_reference,
-english_verified,english_verifier_id,english_verified_at`
+english_verified,english_verifier_id,english_verified_at,urdu_reference,
+urdu_verified,urdu_verifier_id,urdu_verified_at`
 
 - `english_reference` is the English source sentence.
+- `urdu_reference` is an assistant-drafted Urdu version for documentation/preparation
+  only; status is `pending` (not verified) and it must not be used for Phase 0 Urdu
+  experiments.
 - Every Khowar sentence requires two representations: `khowar_native` (native script)
   and `khowar_roman` (Roman Khowar).
 - Each representation has its own verification status
@@ -33,9 +38,11 @@ english_verified,english_verifier_id,english_verified_at`
   local file must exist.
 - `topic` is a short category label.
 
-## Current state (Phase 0.2)
+## Current state (Phase 0.2/0.3)
 
 - 50 English source sentences prepared, 50 unique IDs (`S001`–`S050`).
+- Urdu drafts: **50/50** present, verification status `pending` (not verified; drafting
+  only, no Urdu translation experiments in Phase 0).
 - Native-script Khowar translations: **0/50** (pending native-speaker input).
 - Roman Khowar translations: **0/50** (pending native-speaker input).
 - Independently verified in both representations: **0/50**.

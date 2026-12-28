@@ -45,6 +45,10 @@ REQUIRED_COLUMNS = [
     "english_verified",
     "english_verifier_id",
     "english_verified_at",
+    "urdu_reference",
+    "urdu_verified",
+    "urdu_verifier_id",
+    "urdu_verified_at",
 ]
 
 MANIFEST_COLUMNS = [
@@ -207,11 +211,48 @@ def validate_row(
                     f"{prefix}: English {english_status} requires verification timestamp"
                 )
 
+    urdu = (row.get("urdu_reference") or "").strip()
+    urdu_status = None
+    urdu_status_raw = (row.get("urdu_verified") or "").strip()
+    if urdu_status_raw:
+        urdu_status = normalize_status(urdu_status_raw)
+        if urdu_status is None:
+            errors.append(
+                f"{prefix}: invalid Urdu verification status {urdu_status_raw!r} "
+                "(allowed: pending, verified, rejected)"
+            )
+        elif urdu_status == "pending":
+            if (row.get("urdu_verifier_id") or "").strip() or (
+                row.get("urdu_verified_at") or ""
+            ).strip():
+                errors.append(
+                    f"{prefix}: Urdu pending status must not have verifier metadata"
+                )
+            if urdu:
+                pending.append(f"{prefix}: Urdu verification pending")
+        else:
+            if not urdu:
+                errors.append(
+                    f"{prefix}: Urdu cannot be {urdu_status} without translation text"
+                )
+            if not re.fullmatch(
+                r"VER-[0-9]{3}", (row.get("urdu_verifier_id") or "").strip()
+            ):
+                errors.append(
+                    f"{prefix}: Urdu {urdu_status} requires VER-### verifier ID"
+                )
+            if not (row.get("urdu_verified_at") or "").strip():
+                errors.append(
+                    f"{prefix}: Urdu {urdu_status} requires verification timestamp"
+                )
+
     native_text = (row.get("khowar_native") or "").strip()
     roman_text = (row.get("khowar_roman") or "").strip()
 
     return {
         "english_present": bool(english),
+        "urdu_present": bool(urdu),
+        "urdu_verified": urdu_status == "verified" and bool(urdu),
         "native_present": bool(native_text),
         "roman_present": bool(roman_text),
         "both_translations_present": bool(native_text and roman_text),
@@ -386,6 +427,8 @@ def main() -> int:
     seen_ids: set[str] = set()
     stats = {
         "english_present": 0,
+        "urdu_present": 0,
+        "urdu_verified": 0,
         "native_present": 0,
         "roman_present": 0,
         "both_translations_present": 0,
@@ -433,7 +476,8 @@ def main() -> int:
 
     print(
         f"Dataset: {len(rows)} row(s) | English source: {stats['english_present']} | "
-        f"native-script translation: {stats['native_present']} | "
+        f"Urdu drafts: {stats['urdu_present']} | native-script translation: "
+        f"{stats['native_present']} | "
         f"Roman translation: {stats['roman_present']} | "
         f"both translations: {stats['both_translations_present']}"
     )
