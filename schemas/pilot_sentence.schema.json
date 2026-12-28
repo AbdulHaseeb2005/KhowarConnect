@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Phase 0 pilot sentence record",
+  "description": "Each Khowar sentence must have native-script and Roman Khowar texts, each independently verified by a native Khowar speaker. Empty Khowar/verifier/audio fields with status 'pending' represent not-yet-supplied input. Audio paths are private and must remain untracked.",
+  "type": "object",
+  "required": [
+    "sentence_id",
+    "topic",
+    "english_reference",
+    "khowar_native",
+    "khowar_native_script",
+    "khowar_native_verified",
+    "khowar_native_verifier_id",
+    "khowar_native_verified_at",
+    "khowar_roman",
+    "khowar_roman_verified",
+    "khowar_roman_verifier_id",
+    "khowar_roman_verified_at",
+    "speaker_id",
+    "dialect_region",
+    "audio_path",
+    "english_verified",
+    "english_verifier_id",
+    "english_verified_at"
+  ],
+  "properties": {
+    "sentence_id": { "type": "string", "pattern": "^S[0-9]{3}$" },
+    "topic": { "type": "string", "minLength": 1 },
+    "english_reference": {
+      "type": "string",
+      "minLength": 1,
+      "description": "English source sentence"
+    },
+    "speaker_id": {
+      "type": "string",
+      "pattern": "^(SPK-[0-9]{3})?$",
+      "description": "Anonymous speaker ID when assigned; empty until recorded"
+    },
+    "dialect_region": { "type": "string" },
+    "audio_path": {
+      "type": "string",
+      "pattern": "^(private/.*)?$",
+      "description": "Private audio path when recorded; must be untracked and must exist if supplied"
+    },
+    "khowar_native": {
+      "type": "string",
+      "description": "Native-script Khowar translation; empty until supplied by native speaker"
+    },
+    "khowar_native_script": {
+      "type": "string",
+      "description": "Native Khowar script label, e.g. 'arabic'"
+    },
+    "khowar_native_verified": {
+      "type": "string",
+      "enum": ["pending", "verified", "rejected"]
+    },
+    "khowar_native_verifier_id": {
+      "type": "string",
+      "pattern": "^(VER-[0-9]{3})?$"
+    },
+    "khowar_native_verified_at": { "type": "string" },
+    "khowar_roman": {
+      "type": "string",
+      "description": "Roman Khowar translation; empty until supplied by native speaker"
+    },
+    "khowar_roman_verified": {
+      "type": "string",
+      "enum": ["pending", "verified", "rejected"]
+    },
+    "khowar_roman_verifier_id": {
+      "type": "string",
+      "pattern": "^(VER-[0-9]{3})?$"
+    },
+    "khowar_roman_verified_at": { "type": "string" },
+    "english_verified": {
+      "type": "string",
+      "enum": ["pending", "verified", "rejected"]
+    },
+    "english_verifier_id": {
+      "type": "string",
+      "pattern": "^(VER-[0-9]{3})?$"
+    },
+    "english_verified_at": { "type": "string" }
+  },
+  "additionalProperties": false
+}

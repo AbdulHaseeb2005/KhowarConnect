@@ -1,0 +1,81 @@
+{
+  "phase": "Phase 0",
+  "result_label": "preliminary_exploratory_indicative",
+  "pilot": {
+    "target_sentences": 50,
+    "sentences_prepared": 50,
+    "status": "prepared_pending_translations_verification_and_recordings",
+    "dataset_path": "data/pilot/pilot_dataset.csv",
+    "audio_manifest_path": "data/pilot/audio_manifest.csv",
+    "khowar_representations": [
+      {
+        "id": "native_script",
+        "description": "Khowar in its native script",
+        "independent_native_speaker_verification_required": true,
+        "auto_transliteration_counts_as_verified": false
+      },
+      {
+        "id": "roman_khowar",
+        "description": "Roman Khowar",
+        "independent_native_speaker_verification_required": true,
+        "auto_transliteration_counts_as_verified": false
+      }
+    ],
+    "anonymous_speaker_ids_only": true,
+    "audio_and_consent_in_private_storage": true
+  },
+  "asr_models": [
+    {
+      "model_id": "Aizazayyubi/khowar-whisper-asr",
+      "url": "https://huggingface.co/Aizazayyubi/khowar-whisper-asr",
+      "licence": "MIT",
+      "architecture": "WhisperForConditionalGeneration (openai/whisper-base)",
+      "input_sampling_rate_hz": 16000,
+      "input_format": "16 kHz mono waveform/PCM audio; torchaudio load + resample in reference code",
+      "preprocessing": "resample to 16 kHz; WhisperProcessor 80 mel bins; see docs/model_inventory.md",
+      "documented_output_script": null,
+      "actual_output_script": null,
+      "output_script_source": "must be recorded empirically from each run",
+      "evaluation_reference_must_match_output_script": true,
+      "status": "not_run"
+    },
+    {
+      "model_id": "qorica/khowar-asr-ctc-300m",
+      "url": "https://huggingface.co/qorica/khowar-asr-ctc-300m",
+      "licence": "Apache-2.0",
+      "architecture": "Wav2Vec2ForCTC (fine-tuned from aadel4/omniASR-CTC-300M-v2)",
+      "input_sampling_rate_hz": 16000,
+      "input_format": "16 kHz mono waveform; max clip length < 20 s per model card",
+      "preprocessing": "resample to 16 kHz; Wav2Vec2FeatureExtractor do_normalize=true; see docs/model_inventory.md",
+      "documented_output_script": "Arabic script",
+      "actual_output_script": null,
+      "output_script_source": "confirm from actual outputs at run time",
+      "evaluation_reference_must_match_output_script": true,
+      "status": "not_run"
+    }
+  ],
+  "asr_protocol": {
+    "same_eligible_audio_for_both_models": true,
+    "log_exclusions_per_model": true,
+    "silent_conversion_or_normalisation_allowed": false,
+    "score_against_matching_verified_reference_representation": true
+  },
+  "mt_directions": [
+    {
+      "direction": "en->khw",
+      "status": "not_run",
+      "khowar_output_script_policy": "preserve and evaluate actual script against corresponding verified reference",
+      "metrics": null
+    },
+    {
+      "direction": "khw->en",
+      "status": "not_run",
+      "khowar_input_script_policy": "use verified Khowar representation; record which one",
+      "metrics": null
+    }
+  ],
+  "urdu": {
+    "phase0_status": "documentation_only",
+    "translation_experiments_allowed": false
+  }
+}

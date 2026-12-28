@@ -1,0 +1,73 @@
+# Private audio, speaker data, consent records and credentials must NEVER be committed.
+# Keep identity-to-speaker-ID mappings and consent records in private storage outside Git.
+
+# Audio / recordings
+data/audio/
+data/raw/
+data/recordings/
+recordings/
+*.wav
+*.wave
+*.flac
+*.mp3
+*.m4a
+*.aac
+*.ogg
+*.opus
+*.wma
+*.webm
+*.amr
+*.3gp
+
+# Private data and identity material
+private/
+data/private/
+consent/
+consents/
+speaker_mapping/
+speaker_mappings/
+identity_mapping/
+*.consent
+*.consent.*
+speaker_mapping.csv
+identity_mapping.csv
+*identity*mapping*
+*consent*record*
+
+# Credentials and secrets
+.env
+.env.*
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+token.json
+auth.json
+credentials*.json
+
+# Model weights and caches
+models/
+.cache/
+.huggingface/
+*.safetensors
+*.ckpt
+*.bin
+*.pt
+*.pth
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
